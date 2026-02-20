@@ -1,0 +1,11 @@
+{
+  "name": "college-website",
+  "private": true,
+  "description": "College website with student portal and admin panel",
+  "scripts": {
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm run dev",
+    "start:backend": "cd backend && npm start",
+    "build": "cd frontend && npm run build"
+  }
+}

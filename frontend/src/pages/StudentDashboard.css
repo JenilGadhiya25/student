@@ -1,0 +1,295 @@
+.student-dashboard {
+  min-height: 100vh;
+  background: #f0f4f8;
+}
+
+.dashboard-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #4a5568;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #2b6cb0;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.dashboard-header {
+  background: #1a365d;
+  color: #fff;
+  padding: 0.85rem 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard-logo {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.dashboard-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-name {
+  font-weight: 600;
+}
+
+.user-id {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.btn-logout {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-logout:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.dashboard-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+  padding: 1.5rem 2rem;
+}
+
+.dashboard-sidebar {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-nav button {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border: none;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #4a5568;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sidebar-nav button:hover {
+  background: #edf2f7;
+  color: #1a365d;
+}
+
+.sidebar-nav button.active {
+  background: #2b6cb0;
+  color: #fff;
+  font-weight: 500;
+}
+
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+  margin-left: 1.5rem;
+}
+
+.content-block {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.content-block h1 {
+  font-size: 1.5rem;
+  color: #1a365d;
+  margin: 0 0 0.5rem;
+}
+
+.welcome-text,
+.muted {
+  color: #718096;
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+}
+
+.quick-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #2d3748;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.quick-card:hover {
+  background: #edf2f7;
+  border-color: #cbd5e0;
+}
+
+.quick-card-icon {
+  font-size: 1.75rem;
+}
+
+.announcement-box {
+  background: #ebf8ff;
+  border: 1px solid #90cdf4;
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.announcement-box h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: #2b6cb0;
+}
+
+.announcement-box ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #2d3748;
+  line-height: 1.7;
+}
+
+.profile-form label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  color: #2d3748;
+  font-size: 0.9rem;
+}
+
+.profile-form input,
+.profile-form textarea {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  margin-top: 0.35rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.profile-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.profile-form .btn {
+  margin-top: 0.5rem;
+}
+
+.grades-table-wrap {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.grades-table th,
+.grades-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.grades-table th {
+  background: #f7fafc;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.course-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.course-card {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.course-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #1a365d;
+}
+
+.course-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #718096;
+}
+
+@media (max-width: 768px) {
+  .dashboard-main {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  .dashboard-sidebar {
+    width: 100%;
+  }
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .dashboard-content {
+    margin-left: 0;
+  }
+  .dashboard-user {
+    flex-wrap: wrap;
+  }
+}

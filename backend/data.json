@@ -1,0 +1,249 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "Admin@123"
+  },
+  "students": [
+    {
+      "id": "1771386298981",
+      "studentId": "GJD0987",
+      "name": "gadhiya jenil",
+      "password": "jenil@2511"
+    },
+    {
+      "id": "1771392190763",
+      "studentId": "suj1234",
+      "name": "kenil",
+      "password": "1122334455"
+    },
+    {
+      "id": "1771392228292",
+      "studentId": "stu123",
+      "name": "kenil",
+      "password": "11223344"
+    },
+    {
+      "id": "1771394959096",
+      "studentId": "jenilgadhiya918@gmail.com",
+      "name": "gadhiya jenil",
+      "password": "aaaaa"
+    },
+    {
+      "id": "1771571951285",
+      "studentId": "123",
+      "name": "gadhiya jenil",
+      "password": "123456"
+    }
+  ],
+  "activities": [
+    {
+      "id": "1771386317450",
+      "studentId": "GJD0987",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T03:45:17.450Z"
+    },
+    {
+      "id": "1771386317452",
+      "studentId": "GJD0987",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T03:45:17.452Z"
+    },
+    {
+      "id": "1771386317452",
+      "studentId": "GJD0987",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T03:45:17.452Z"
+    },
+    {
+      "id": "1771386320926",
+      "studentId": "GJD0987",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed grades",
+      "details": {},
+      "timestamp": "2026-02-18T03:45:20.926Z"
+    },
+    {
+      "id": "1771386322743",
+      "studentId": "GJD0987",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed courses",
+      "details": {},
+      "timestamp": "2026-02-18T03:45:22.743Z"
+    },
+    {
+      "id": "1771386325542",
+      "studentId": "GJD0987",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed grades",
+      "details": {},
+      "timestamp": "2026-02-18T03:45:25.542Z"
+    },
+    {
+      "id": "1771392237688",
+      "studentId": "stu123",
+      "studentName": "kenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T05:23:57.688Z"
+    },
+    {
+      "id": "1771392237692",
+      "studentId": "stu123",
+      "studentName": "kenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T05:23:57.692Z"
+    },
+    {
+      "id": "1771392237693",
+      "studentId": "stu123",
+      "studentName": "kenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T05:23:57.693Z"
+    },
+    {
+      "id": "1771394964802",
+      "studentId": "jenilgadhiya918@gmail.com",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T06:09:24.802Z"
+    },
+    {
+      "id": "1771394964803",
+      "studentId": "jenilgadhiya918@gmail.com",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T06:09:24.803Z"
+    },
+    {
+      "id": "1771394964804",
+      "studentId": "jenilgadhiya918@gmail.com",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T06:09:24.804Z"
+    },
+    {
+      "id": "1771394968907",
+      "studentId": "jenilgadhiya918@gmail.com",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed grades",
+      "details": {},
+      "timestamp": "2026-02-18T06:09:28.907Z"
+    },
+    {
+      "id": "1771394974008",
+      "studentId": "jenilgadhiya918@gmail.com",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed courses",
+      "details": {},
+      "timestamp": "2026-02-18T06:09:34.008Z"
+    },
+    {
+      "id": "1771395106633",
+      "studentId": "jenilgadhiya918@gmail.com",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T06:11:46.633Z"
+    },
+    {
+      "id": "1771395106635",
+      "studentId": "jenilgadhiya918@gmail.com",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T06:11:46.635Z"
+    },
+    {
+      "id": "1771395106637",
+      "studentId": "jenilgadhiya918@gmail.com",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-18T06:11:46.637Z"
+    },
+    {
+      "id": "1771571957694",
+      "studentId": "123",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-20T07:19:17.694Z"
+    },
+    {
+      "id": "1771571957694",
+      "studentId": "123",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-20T07:19:17.694Z"
+    },
+    {
+      "id": "1771571957696",
+      "studentId": "123",
+      "studentName": "gadhiya jenil",
+      "action": "Viewed dashboard",
+      "details": {
+        "page": "overview"
+      },
+      "timestamp": "2026-02-20T07:19:17.696Z"
+    }
+  ],
+  "sessions": {
+    "stu_1771392237659_tkkavjksjn": {
+      "studentId": "stu123",
+      "id": "1771392228292"
+    },
+    "stu_1771394964776_eo3ig6oh9k": {
+      "studentId": "jenilgadhiya918@gmail.com",
+      "id": "1771394959096"
+    },
+    "stu_1771395106614_14sw3bwaapm": {
+      "studentId": "jenilgadhiya918@gmail.com",
+      "id": "1771394959096"
+    },
+    "stu_1771571957667_ncmphnv7co": {
+      "studentId": "123",
+      "id": "1771571951285"
+    }
+  },
+  "adminSession": "adm_1771571974599_qysjxevlf8d"
+}
