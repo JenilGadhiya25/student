@@ -1,8 +1,20 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { logActivity, studentLogout } from '../api';
+import { logActivity, studentGetResult, studentLogout } from '../api';
 import './StudentDashboard.css';
+
+function hasAnyMarks(result) {
+  const subs = result?.subjects;
+  if (!Array.isArray(subs)) return false;
+  return subs.some((s) => {
+    const o = s?.obtained || {};
+    return ['th', 'int', 'pr', 'total'].some((k) => {
+      const v = o[k];
+      return typeof v === 'number' && Number.isFinite(v);
+    });
+  });
+}
 
 export default function StudentDashboard() {
   const { student, token, loading, logout } = useAuth();
@@ -11,6 +23,7 @@ export default function StudentDashboard() {
   const [profileName, setProfileName] = useState('');
   const [profileBio, setProfileBio] = useState('');
   const [saved, setSaved] = useState(false);
+  const [resultAvailable, setResultAvailable] = useState(false);
 
   useEffect(() => {
     if (!loading && !student) {
@@ -23,6 +36,13 @@ export default function StudentDashboard() {
       logActivity(token, 'Viewed dashboard', { page: 'overview' }).catch(() => {});
     }
   }, [student, loading, navigate, token]);
+
+  useEffect(() => {
+    if (!token) return;
+    studentGetResult(token)
+      .then((r) => setResultAvailable(!!r && hasAnyMarks(r)))
+      .catch(() => setResultAvailable(false));
+  }, [token]);
 
   const handleSaveProfile = () => {
     if (!student) return;
@@ -58,7 +78,10 @@ export default function StudentDashboard() {
     <div className="student-dashboard">
       <header className="dashboard-header">
         <div className="dashboard-header-inner">
-          <Link to="/" className="dashboard-logo">University of Excellence</Link>
+          <Link to="/" className="dashboard-logo">
+            <img className="dash-logo-mark" src="/crest.svg" alt="" aria-hidden="true" />
+            <span>University of Excellence</span>
+          </Link>
           <div className="dashboard-user">
             <span className="user-name">{displayName}</span>
             <span className="user-id">ID: {student.studentId}</span>
@@ -93,6 +116,20 @@ export default function StudentDashboard() {
             >
               Grades
             </button>
+            {resultAvailable && (
+              <button
+                type="button"
+                onClick={() => navigate('/student-result')}
+              >
+                Result
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => navigate('/student-fee')}
+            >
+              Fee Receipt
+            </button>
             <button
               type="button"
               className={activeTab === 'courses' ? 'active' : ''}
@@ -108,6 +145,16 @@ export default function StudentDashboard() {
             <div className="content-block">
               <h1>Welcome, {displayName}</h1>
               <p className="welcome-text">This is your student dashboard. Use the menu to view your profile, grades, and courses. All your activity is recorded for your records.</p>
+              <div className="dashboard-action-buttons">
+                {resultAvailable && (
+                  <button type="button" className="btn btn-primary" onClick={() => navigate('/student-result')}>
+                    View Result
+                  </button>
+                )}
+                <button type="button" className="btn btn-secondary" onClick={() => navigate('/student-fee')}>
+                  View Fee Receipt
+                </button>
+              </div>
               <div className="quick-cards">
                 <button type="button" className="quick-card" onClick={() => setActiveTab('profile')}>
                   <span className="quick-card-icon">👤</span>
@@ -120,6 +167,16 @@ export default function StudentDashboard() {
                 <button type="button" className="quick-card" onClick={handleViewCourses}>
                   <span className="quick-card-icon">📚</span>
                   <span>Courses</span>
+                </button>
+                {resultAvailable && (
+                  <button type="button" className="quick-card" onClick={() => navigate('/student-result')}>
+                    <span className="quick-card-icon">🧾</span>
+                    <span>Result</span>
+                  </button>
+                )}
+                <button type="button" className="quick-card" onClick={() => navigate('/student-fee')}>
+                  <span className="quick-card-icon">💳</span>
+                  <span>Fee Receipt</span>
                 </button>
               </div>
               <div className="announcement-box">

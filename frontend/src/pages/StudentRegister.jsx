@@ -58,6 +58,7 @@ export default function StudentRegister() {
               autoComplete="name"
             />
           </label>
+          {/* Email field removed */}
           <label>
             Password
             <input

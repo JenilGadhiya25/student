@@ -1,0 +1,352 @@
+.fee-page {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 1.25rem;
+}
+
+.fee-topbar {
+  max-width: 980px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.fee-navlinks {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.fee-link {
+  color: var(--ink);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.fee-link:hover {
+  text-decoration: underline;
+}
+
+.fee-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.fee-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.fee-card {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+:root[data-theme="dark"] .fee-card {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+:root[data-theme="dark"] .fee-link {
+  color: rgba(226, 232, 240, 0.92);
+}
+
+:root[data-theme="dark"] .fee-heading h1 {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .fee-meta {
+  color: rgba(203, 213, 225, 0.85);
+}
+
+:root[data-theme="dark"] .receipt-head {
+  border-bottom-color: rgba(226, 232, 240, 0.22);
+}
+
+:root[data-theme="dark"] .uni .name,
+:root[data-theme="dark"] .receipt-no .value {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .receipt-grid .item .label,
+:root[data-theme="dark"] .receipt-no .label {
+  color: rgba(203, 213, 225, 0.72);
+}
+
+:root[data-theme="dark"] .receipt-grid .item .value {
+  color: rgba(226, 232, 240, 0.92);
+}
+
+:root[data-theme="dark"] .amount-row {
+  background: rgba(96, 165, 250, 0.14);
+}
+
+:root[data-theme="dark"] .amount-row .label,
+:root[data-theme="dark"] .amount-row .value {
+  color: rgba(226, 232, 240, 0.95);
+}
+
+:root[data-theme="dark"] .fee-history-table th {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(226, 232, 240, 0.92);
+}
+
+:root[data-theme="dark"] .fee-history-table td {
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.fee-heading {
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.fee-heading h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+
+.fee-meta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--muted);
+}
+
+.badge {
+  margin-left: auto;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.badge.pending {
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+}
+
+.badge.ok {
+  background: var(--success-bg);
+  color: var(--success-ink);
+}
+
+.fee-error {
+  margin-top: 0.75rem;
+  background: var(--error-bg);
+  color: var(--error-ink);
+  padding: 0.75rem;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.fee-empty {
+  padding: 1.25rem;
+  color: var(--muted);
+}
+
+.fee-receipt {
+  padding: 1.25rem;
+}
+
+.receipt-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.uni .name {
+  font-weight: 900;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.uni .sub {
+  margin-top: 0.15rem;
+  color: var(--muted-soft);
+  font-weight: 700;
+}
+
+.receipt-no .label {
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-soft);
+}
+
+.receipt-no .value {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.receipt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1rem;
+  margin-top: 1rem;
+}
+
+.receipt-grid .item .label {
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-soft);
+}
+
+.receipt-grid .item .value {
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+
+.amount-row {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--info-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.amount-row .label {
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--info-ink);
+}
+
+.amount-row .value {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--info-ink);
+}
+
+.receipt-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.sig .line {
+  width: 220px;
+  height: 1px;
+  background: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.sig .cap {
+  font-weight: 900;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.receipt-footer .note {
+  color: var(--muted-soft);
+  font-weight: 700;
+}
+
+.fee-history {
+  padding: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.fee-history-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.fee-history h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.fee-history-hint {
+  color: var(--muted-soft);
+  font-weight: 700;
+}
+
+.fee-history-tablewrap {
+  overflow-x: auto;
+}
+
+.fee-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.fee-history-table th,
+.fee-history-table td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.fee-history-table th {
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+
+.btn-small {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .receipt-grid {
+    grid-template-columns: 1fr;
+  }
+  .receipt-head {
+    flex-direction: column;
+  }
+  .amount-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .fee-page {
+    padding: 0;
+    background: #fff;
+  }
+  .fee-card {
+    box-shadow: none;
+    border-radius: 0;
+  }
+}

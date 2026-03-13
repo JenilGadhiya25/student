@@ -24,6 +24,11 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // Too strict for common patterns in this codebase (auth/bootstrap effects, local draft state, etc.).
+      'react-hooks/set-state-in-effect': 'off',
+
+      // Context modules export providers + hooks; disabling avoids false positives.
+      'react-refresh/only-export-components': 'off',
     },
   },
 ])

@@ -1,0 +1,269 @@
+.hallticket-page {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 1.5rem;
+}
+
+.hallticket-topbar {
+  max-width: 980px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hallticket-link {
+  color: var(--brand2);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.hallticket-link:hover {
+  text-decoration: underline;
+}
+
+.hallticket-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.hallticket-sheet-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.hallticket-sheet {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  background: #fff;
+  border: 1px solid #111827;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  padding: 16mm 14mm;
+  color: #111827;
+}
+
+.hallticket-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 2px solid #111827;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.hallticket-university {
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.hallticket-title {
+  font-size: 1.75rem;
+  font-weight: 900;
+  margin-top: 0.25rem;
+}
+
+.hallticket-subtitle {
+  font-size: 0.95rem;
+  opacity: 0.8;
+  margin-top: 0.25rem;
+}
+
+.hallticket-photo-box {
+  width: 38mm;
+  height: 48mm;
+  border: 1.5px solid #111827;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.hallticket-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hallticket-photo-placeholder {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+.hallticket-meta {
+  border: 1px solid #111827;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.hallticket-meta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.hallticket-meta-row:last-child {
+  margin-bottom: 0;
+}
+
+.hallticket-meta-item .label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  opacity: 0.75;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hallticket-meta-item .value {
+  font-size: 1rem;
+  font-weight: 800;
+  padding-top: 0.15rem;
+}
+
+.hallticket-section-title {
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 1rem 0 0.5rem;
+}
+
+.hallticket-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.hallticket-table th,
+.hallticket-table td {
+  border: 1px solid #111827;
+  padding: 0.55rem 0.5rem;
+  vertical-align: top;
+}
+
+.hallticket-table th {
+  background: #f3f4f6;
+  text-align: left;
+  font-weight: 900;
+}
+
+.hallticket-instructions {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.hallticket-instructions li {
+  margin-bottom: 0.35rem;
+}
+
+.hallticket-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2.25rem;
+}
+
+.hallticket-signature .line {
+  height: 1px;
+  background: #111827;
+  margin-bottom: 0.35rem;
+}
+
+.hallticket-signature .caption {
+  font-size: 0.85rem;
+  font-weight: 800;
+  opacity: 0.8;
+}
+
+.hallticket-footer {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #111827;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.hallticket-footer .muted {
+  opacity: 0.65;
+}
+
+.hallticket-empty {
+  max-width: 560px;
+  margin: 2.5rem auto 0;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+.hallticket-empty h1 {
+  margin: 0 0 0.5rem;
+  color: var(--brand2);
+}
+
+.hallticket-empty p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .hallticket-sheet {
+  /* Keep the hall ticket printable and paper-like even in dark mode. */
+  box-shadow: 0 26px 90px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="dark"] .hallticket-link {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .hallticket-empty {
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 900px) {
+  .hallticket-page {
+    padding: 1rem;
+  }
+
+  .hallticket-sheet {
+    width: 100%;
+    min-height: auto;
+    padding: 1.25rem;
+  }
+
+  .hallticket-meta-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .hallticket-page {
+    padding: 0;
+    background: #fff;
+  }
+
+  .hallticket-sheet {
+    box-shadow: none;
+    border: none;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 12mm;
+  }
+}

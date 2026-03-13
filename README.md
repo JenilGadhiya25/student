@@ -6,6 +6,8 @@ A full-featured college website built with **React** and **Node.js**, with a stu
 
 - **College landing page** – Hero section with video, about section, campus highlights, photo gallery, and clear calls-to-action
 - **Student portal** – Login with Student ID and password; optional registration for new students
+- **Hall ticket** – Students can open a printable hall ticket by entering **Student ID + name** and optionally uploading a photo (photo appears on the hall ticket)
+- **Student ID card** – Students can generate a printable ID card by entering **name + Student ID + phone number** and optionally uploading a photo; a **QR code** is displayed on the ID card
 - **Student dashboard** – Overview, profile (editable name/bio), grades view, and courses; all actions are logged as activities
 - **Admin panel** – Separate login (single admin). View all students, add students, and see **all student activities** in one place
 - **Activity tracking** – Every student action (e.g. “Viewed dashboard”, “Updated profile”, “Viewed grades”) is stored and visible to the admin
@@ -38,6 +40,20 @@ cd backend && npm run dev
 
 Server runs at **http://localhost:3001**.
 
+### Email OTP (required for real email delivery)
+
+This project sends real OTPs to student email addresses when logging in. The backend uses SMTP settings from environment variables.
+
+You can set them in your shell or create a `.env` file in `backend/` using `.env.example` as a template.
+
+Example (shell):
+
+```bash
+SMTP_HOST=smtp.example.com SMTP_PORT=587 SMTP_USER=you@example.com SMTP_PASS=yourpassword SMTP_FROM="University <no-reply@university.edu>" npm run dev
+```
+
+If these are not set, login will fail with an error saying “Email is not configured on the server. Set SMTP_HOST/SMTP_USER/SMTP_PASS.”
+
 **Terminal 2 – Frontend:**
 
 ```bash
@@ -45,6 +61,28 @@ cd frontend && npm run dev
 ```
 
 Frontend runs at **http://localhost:5173**. Open this URL in your browser.
+
+### Hall ticket route
+
+- Open `http://localhost:5173/hall-ticket-login` and enter **Student ID + name**.
+- Upload a photo (optional). The uploaded photo will appear on the hall ticket at `http://localhost:5173/hall-ticket`.
+
+### ID card route
+
+- Open `http://localhost:5173/id-card-login` and enter **Name + Student ID + Phone**.
+- Upload a photo (optional). The generated ID card (with QR code) opens at `http://localhost:5173/id-card`.
+
+### Result route (template + marks)
+
+- Add your provided result template image as `frontend/public/result-template.png`.
+- Student view (after student login): open `http://localhost:5173/student-result`.
+- Admin view: Admin Panel → Results tab → select student → enter marks → Save. Marks will appear only for that student.
+
+### Fee receipt route
+
+- Student view (after student login): open `http://localhost:5173/student-fee`
+- Admin view: Admin Panel → Fees tab → select student → enter fee details → Save Fee. Receipt is visible only after admin saves it.
+- Student view also shows **Receipt History** (all previous receipts for the logged-in student).
 
 ### 3. Default credentials
 

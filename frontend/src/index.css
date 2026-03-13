@@ -6,12 +6,83 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --surface-muted: #eef2f7;
+  --ink: #0b1220;
+  --muted: #4b5563;
+  --muted-soft: #6b7280;
+  --brand: #1d4ed8;
+  --brand2: #0b2d5b;
+  --accent: #f59e0b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --overlay: rgba(11, 18, 32, 0.78);
+  --success-bg: #dcfce7;
+  --success-ink: #166534;
+  --warning-bg: #fef3c7;
+  --warning-ink: #92400e;
+  --error-bg: #fee2e2;
+  --error-ink: #b91c1c;
+  --info-bg: #eff6ff;
+  --info-ink: #1e3a8a;
+  --ring: rgba(29, 78, 216, 0.25);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  --shadow2: 0 30px 90px rgba(0, 0, 0, 0.18);
+  --radius: 16px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #070a12;
+  --surface: #0b1220;
+  --surface-soft: #111a2d;
+  --surface-muted: #162033;
+  --ink: #f8fafc;
+  --muted: #cbd5e1;
+  --muted-soft: #94a3b8;
+  --brand: #60a5fa;
+  --brand2: #93c5fd;
+  --accent: #fbbf24;
+  --line: rgba(148, 163, 184, 0.22);
+  --line-strong: rgba(148, 163, 184, 0.34);
+  --overlay: rgba(7, 10, 18, 0.82);
+  --success-bg: rgba(34, 197, 94, 0.18);
+  --success-ink: #bbf7d0;
+  --warning-bg: rgba(251, 191, 36, 0.16);
+  --warning-ink: #fde68a;
+  --error-bg: rgba(239, 68, 68, 0.16);
+  --error-ink: #fca5a5;
+  --info-bg: rgba(96, 165, 250, 0.16);
+  --info-ink: #bfdbfe;
+  --ring: rgba(96, 165, 250, 0.28);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+  --shadow2: 0 40px 120px rgba(0, 0, 0, 0.55);
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #f8f9fa;
-  color: #1a202c;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(900px 520px at 15% 10%, rgba(96, 165, 250, 0.14), rgba(96, 165, 250, 0) 60%),
+    radial-gradient(760px 480px at 85% 0%, rgba(251, 191, 36, 0.10), rgba(251, 191, 36, 0) 58%),
+    linear-gradient(180deg, #070a12 0%, #0b1220 55%, #0f172a 100%);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }

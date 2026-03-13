@@ -1,20 +1,99 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Home.css';
 
 export default function Home() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setSidebarOpen(false);
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [sidebarOpen]);
+
+  const closeSidebar = () => setSidebarOpen(false);
+
   return (
     <div className="home-page">
+      <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
+        <div className="sidebar-brand">
+          <img className="sidebar-logo" src="/crest.svg" alt="University logo" />
+          <span>University of Excellence</span>
+        </div>
+
+        <nav className="sidebar-nav">
+          <a href="#about" className="sidebar-link" onClick={closeSidebar}>
+            <span className="sidebar-icon">🏠</span>
+            <span>About</span>
+          </a>
+          <a href="#campus" className="sidebar-link" onClick={closeSidebar}>
+            <span className="sidebar-icon">🎓</span>
+            <span>Campus</span>
+          </a>
+          <a href="#gallery" className="sidebar-link" onClick={closeSidebar}>
+            <span className="sidebar-icon">🖼️</span>
+            <span>Gallery</span>
+          </a>
+          <Link to="/student-login" className="sidebar-link" onClick={closeSidebar}>
+            <span className="sidebar-icon">👤</span>
+            <span>Student Portal</span>
+          </Link>
+          <Link to="/hall-ticket-login" className="sidebar-link" onClick={closeSidebar}>
+            <span className="sidebar-icon">🧾</span>
+            <span>Hall Ticket</span>
+          </Link>
+          <Link to="/id-card-login" className="sidebar-link" onClick={closeSidebar}>
+            <span className="sidebar-icon">🪪</span>
+            <span>ID Card</span>
+          </Link>
+          <Link to="/admin-login" className="sidebar-link active" onClick={closeSidebar}>
+            <span className="sidebar-icon">⚙️</span>
+            <span>Admin</span>
+          </Link>
+        </nav>
+      </aside>
+
       <header className="site-header">
         <div className="header-inner">
-          <h1 className="logo">University of Excellence</h1>
+          <button
+            type="button"
+            className={`header-toggle ${sidebarOpen ? 'open' : ''}`}
+            onClick={() => setSidebarOpen((prev) => !prev)}
+            aria-expanded={sidebarOpen}
+            aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
+          >
+            <span aria-hidden="true" />
+          </button>
+
+          <h1 className="logo">
+            <img className="logo-mark" src="/crest.svg" alt="" aria-hidden="true" />
+            <span>University of Excellence</span>
+          </h1>
+
           <nav className="main-nav">
             <a href="#about">About</a>
             <a href="#campus">Campus</a>
             <a href="#gallery">Gallery</a>
-            <Link to="/student-login">Student Portal</Link>
-            <Link to="/admin-login" className="nav-admin">Admin</Link>
+            <Link to="/student-login" onClick={closeSidebar}>Student Portal</Link>
+            <Link to="/hall-ticket-login" onClick={closeSidebar}>Hall Ticket</Link>
+            <Link to="/id-card-login" onClick={closeSidebar}>ID Card</Link>
+            <Link to="/admin-login" className="nav-admin" onClick={closeSidebar}>Admin</Link>
           </nav>
         </div>
+
+        <div className={`nav-backdrop ${sidebarOpen ? 'active' : ''}`} onClick={closeSidebar} />
       </header>
 
       <section className="hero">
@@ -30,6 +109,8 @@ export default function Home() {
           <div className="hero-cta">
             <Link to="/student-login" className="btn btn-primary">Student Login</Link>
             <Link to="/student-register" className="btn btn-secondary">New Student? Register</Link>
+            <Link to="/hall-ticket-login" className="btn btn-secondary">Get Hall Ticket</Link>
+            <Link to="/id-card-login" className="btn btn-secondary">Get ID Card</Link>
           </div>
         </div>
       </section>
@@ -110,6 +191,10 @@ export default function Home() {
           <h2 className="section-title">Ready to Get Started?</h2>
           <p>Log in to your student dashboard to access courses, grades, and more.</p>
           <Link to="/student-login" className="btn btn-primary btn-lg">Student Portal Login</Link>
+          <div className="cta-secondary-row">
+            <Link to="/hall-ticket-login" className="btn btn-secondary btn-lg">Hall Ticket</Link>
+            <Link to="/id-card-login" className="btn btn-secondary btn-lg">ID Card</Link>
+          </div>
         </div>
       </section>
 
@@ -123,6 +208,8 @@ export default function Home() {
             <div>
               <h4>Quick Links</h4>
               <Link to="/student-login">Student Login</Link>
+              <Link to="/hall-ticket-login">Hall Ticket</Link>
+              <Link to="/id-card-login">ID Card</Link>
               <Link to="/admin-login">Admin</Link>
             </div>
             <div>
